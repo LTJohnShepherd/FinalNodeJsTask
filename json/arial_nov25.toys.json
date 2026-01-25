@@ -1,0 +1,110 @@
+[
+  {
+    "name": "Remote Control Car",
+    "info": "High-speed remote control car with rechargeable battery.",
+    "category": "Vehicles",
+    "img_url": "https://example.com/images/rc_car.jpg",
+    "price": 49.99,
+    "Date_created": "2026-01-19T10:00:00.000Z",
+    "user_id": "user_001"
+  },
+  {
+    "name": "Toy Fire Truck",
+    "info": "Durable fire truck with moving ladder and wheels.",
+    "category": "Vehicles",
+    "img_url": "https://example.com/images/fire_truck.jpg",
+    "price": 34.99,
+    "Date_created": "2026-01-18T09:30:00.000Z",
+    "user_id": "user_002"
+  },
+  {
+    "name": "Race Car Set",
+    "info": "Two-car racing set designed for competitive play.",
+    "category": "Vehicles",
+    "img_url": "https://example.com/images/race_car_set.jpg",
+    "price": 27.50,
+    "Date_created": "2026-01-17T14:10:00.000Z",
+    "user_id": "user_003"
+  },
+  {
+    "name": "Toy Helicopter",
+    "info": "Pull-back helicopter with spinning blades.",
+    "category": "Vehicles",
+    "img_url": "https://example.com/images/helicopter.jpg",
+    "price": 22.00,
+    "Date_created": "2026-01-16T11:45:00.000Z",
+    "user_id": "user_001"
+  },
+  {
+    "name": "Building Blocks Set",
+    "info": "500-piece building block set for creative construction.",
+    "category": "Construction",
+    "img_url": "https://example.com/images/building_blocks.jpg",
+    "price": 29.99,
+    "Date_created": "2026-01-15T08:20:00.000Z",
+    "user_id": "user_004"
+  },
+  {
+    "name": "Construction Crane",
+    "info": "Toy crane with rotating arm and hook.",
+    "category": "Construction",
+    "img_url": "https://example.com/images/crane.jpg",
+    "price": 39.99,
+    "Date_created": "2026-01-14T16:00:00.000Z",
+    "user_id": "user_002"
+  },
+  {
+    "name": "Tool Play Set",
+    "info": "Plastic toy tools designed for imaginative play.",
+    "category": "Construction",
+    "img_url": "https://example.com/images/tool_set.jpg",
+    "price": 21.99,
+    "Date_created": "2026-01-13T12:40:00.000Z",
+    "user_id": "user_003"
+  },
+  {
+    "name": "Brick Builder Kit",
+    "info": "Interlocking bricks for building small structures.",
+    "category": "Construction",
+    "img_url": "https://example.com/images/brick_builder.jpg",
+    "price": 18.50,
+    "Date_created": "2026-01-12T10:10:00.000Z",
+    "user_id": "user_001"
+  },
+  {
+    "name": "Plush Teddy Bear",
+    "info": "Soft teddy bear made with hypoallergenic fabric.",
+    "category": "Plush",
+    "img_url": "https://example.com/images/teddy_bear.jpg",
+    "price": 19.99,
+    "Date_created": "2026-01-11T09:00:00.000Z",
+    "user_id": "user_004"
+  },
+  {
+    "name": "Plush Bunny",
+    "info": "Cuddly plush bunny with long ears.",
+    "category": "Plush",
+    "img_url": "https://example.com/images/plush_bunny.jpg",
+    "price": 17.99,
+    "Date_created": "2026-01-10T15:25:00.000Z",
+    "user_id": "user_002"
+  },
+  {
+    "name": "Plush Dinosaur",
+    "info": "Soft dinosaur plush suitable for all ages.",
+    "category": "Plush",
+    "img_url": "https://example.com/images/plush_dino.jpg",
+    "price": 23.99,
+    "Date_created": "2026-01-09T13:50:00.000Z",
+    "user_id": "user_003"
+  },
+  {
+    "name": "Plush Puppy",
+    "info": "Friendly plush puppy with stitched details.",
+    "category": "Plush",
+    "img_url": "https://example.com/images/plush_puppy.jpg",
+    "price": 16.49,
+    "Date_created": "2026-01-08T17:35:00.000Z",
+    "user_id": "user_001"
+  }
+]

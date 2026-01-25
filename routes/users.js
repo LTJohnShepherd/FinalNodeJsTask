@@ -1,8 +1,7 @@
 const express = require("express");
 const Bcrypt = require("bcrypt")
 const { UserModel, validUser, validLogin,createToken } = require("../models/userModel")
-// const jwt = require("jsonwebtoken");
-const {auth} = require("../middlewares/auth");
+const {auth, authAdmin} = require("../middlewares/auth");
 const router = express.Router();
 
 router.get("/", async(req, res) => {
@@ -48,6 +47,8 @@ router.post("/",async(req,res) => {
   }
 })
 
+
+
 router.post("/login",async(req,res) => {
   const validBody = validLogin(req.body);
   if(validBody.error){
@@ -65,13 +66,46 @@ router.post("/login",async(req,res) => {
     return res.status(401).json({err:"Password worng"})
   }
   // לשלוח בחזרה טוקן
-  const token = createToken(user._id)
+  const token = createToken(user._id,user.role)
   res.json({token})
  }
  catch(err){
   console.log(err);
   res.status(502).json({err})
  }
+})
+
+
+
+router.get("/list",authAdmin,async(req,res) => {
+  try{
+    const limit = 10;
+    const skip = req.query.skip || 0;
+    const data = await UserModel
+    .find({},{password:0})
+    .limit(limit)
+    .skip(skip)
+    res.json(data);
+  }
+  catch(err){
+    console.log(err);
+    res.status(502).json({err})
+  }
+})
+
+
+
+router.patch("/changeRole/:user_id/:role",authAdmin,async(req,res) => {
+  try{
+    const user_id = req.params.user_id;
+    const role = req.params.role;
+    const data = await UserModel.updateOne({_id:user_id},{role});
+    res.json(data);
+  }
+  catch(err){
+    console.log(err);
+    res.status(502).json({err})
+  }
 })
 
 module.exports = router;
