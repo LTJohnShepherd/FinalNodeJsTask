@@ -1,49 +1,139 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link href='https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/css/bootstrap.min.css' rel='stylesheet' integrity='sha384-iYQeCzEYFbKjA/T2uDLTpkwGzCiq6soy8tYaI1GyVh/UjpbCx/TYkiZhlZB6+fzT' crossorigin='anonymous'>
-  <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-iYQeCzEYFbKjA/T2uDLTpkwGzCiq6soy8tYaI1GyVh/UjpbCx/TYkiZhlZB6+fzT"
+    crossorigin="anonymous"
+  />
+  <title>Toys API Documentation</title>
 </head>
 <body>
-  <div class="container">
-    <h1>Api docs</h1>
-  <table class="table table-striped">
-    <tr>
-      <th>Method</th>
-      <th>Path</th>
-      <th>Descrption</th>
-      <th>Body/Query</th>
-    </tr>
-    <tr>
-      <td>GET</td>
-      <td>/drinks</td>
-      <td>Get list of drinks</td>
-      <td>you can send the query of
-        ?skip - ....
-        ?sort - ....
-      </td>
-    </tr>
-    <tr>
-      <td>GET</td>
-      <td>/drinks</td>
-      <td>Get list of drinks</td>
-      <td>you can send the query of
-        ?skip - ....
-        ?sort - ....
-      </td>
-    </tr>
-    <tr>
-      <td>GET</td>
-      <td>/drinks</td>
-      <td>Get list of drinks</td>
-      <td>you can send the query of
-        ?skip - ....
-        ?sort - ....
-      </td>
-    </tr>
-  </table>
+  <div class="container mt-4">
+    <h1 class="mb-4">Toys API – Route Documentation</h1>
+
+    <table class="table table-bordered table-striped">
+      <thead class="table-dark">
+        <tr>
+          <th>Method</th>
+          <th>Endpoint</th>
+          <th>Description</th>
+          <th>Query / Body Parameters</th>
+          <th>Auth</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        <tr>
+          <td>GET</td>
+          <td>/toys</td>
+          <td>Get a paginated list of toys with optional filtering and sorting</td>
+          <td>
+            <strong>Query:</strong><br />
+            limit (number, default 10)<br />
+            skip (number, default 0)<br />
+            sort (field name, default _id)<br />
+            reverse (yes / no)<br />
+            s (search text in name or info)<br />
+            category (string)<br />
+            user_id (string)
+          </td>
+          <td>No</td>
+        </tr>
+
+        <tr>
+          <td>GET</td>
+          <td>/toys/search</td>
+          <td>Search toys by name or exact price</td>
+          <td>
+            <strong>Query:</strong><br />
+            s (string – name search or price)
+          </td>
+          <td>No</td>
+        </tr>
+
+        <tr>
+          <td>GET</td>
+          <td>/toys/category/:catname</td>
+          <td>Get all toys from a specific category</td>
+          <td>
+            <strong>Params:</strong><br />
+            catname (string)
+          </td>
+          <td>No</td>
+        </tr>
+
+        <tr>
+          <td>GET</td>
+          <td>/toys/prices</td>
+          <td>Get toys within a price range</td>
+          <td>
+            <strong>Query:</strong><br />
+            min (number, default 0)<br />
+            max (number, default Infinity)
+          </td>
+          <td>No</td>
+        </tr>
+
+        <tr>
+          <td>GET</td>
+          <td>/toys/single/:id</td>
+          <td>Get a single toy by ID</td>
+          <td>
+            <strong>Params:</strong><br />
+            id (MongoDB ObjectId)
+          </td>
+          <td>No</td>
+        </tr>
+
+        <tr>
+          <td>GET</td>
+          <td>/toys/count</td>
+          <td>Get total number of toys in the database</td>
+          <td>—</td>
+          <td>No</td>
+        </tr>
+
+        <tr>
+          <td>POST</td>
+          <td>/toys</td>
+          <td>Create a new toy (assigned to authenticated user)</td>
+          <td>
+            <strong>Body:</strong><br />
+            name, info, category, img_url, price
+          </td>
+          <td>Yes</td>
+        </tr>
+
+        <tr>
+          <td>PUT</td>
+          <td>/toys/:id</td>
+          <td>Update an existing toy (only by owner)</td>
+          <td>
+            <strong>Params:</strong><br />
+            id (MongoDB ObjectId)<br />
+            <strong>Body:</strong><br />
+            name, info, category, img_url, price
+          </td>
+          <td>Yes</td>
+        </tr>
+
+        <tr>
+          <td>DELETE</td>
+          <td>/toys/:id</td>
+          <td>Delete a toy (only by owner)</td>
+          <td>
+            <strong>Params:</strong><br />
+            id (MongoDB ObjectId)
+          </td>
+          <td>Yes</td>
+        </tr>
+
+      </tbody>
+    </table>
   </div>
 </body>
 </html>
