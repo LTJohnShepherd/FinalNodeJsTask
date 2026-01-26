@@ -143,6 +143,10 @@ router.put("/:id", auth,async(req,res) => {
 router.delete("/:id", auth,async(req,res) => {
   try{
     const id = req.params.id;
+    if(req.tokenData.role == "admin"){
+      const data = await ToyModel.deleteOne({_id:id});
+      return res.json(data);
+    }
     const data = await ToyModel.deleteOne({_id:id,user_id:req.tokenData._id});
     res.json(data);
   }

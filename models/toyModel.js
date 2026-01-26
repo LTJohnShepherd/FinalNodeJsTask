@@ -16,8 +16,7 @@ exports.validToy = (_reqBody) => {
     name:Joi.string().min(2).max(99).required(),
     info:Joi.string().min(2).max(99).required(),
     category:Joi.string().min(2).max(99).required(),
-    price:Joi.number().min(1).max(999).required(),
-    cals:Joi.number().min(0).max(9999).required(),
+    price:Joi.number().min(1).max(999).required()
   })
   return joiSchema.validate(_reqBody)
 }

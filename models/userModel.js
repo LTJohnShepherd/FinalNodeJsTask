@@ -28,6 +28,7 @@ exports.validUser = (_reqBody) => {
   })
   return joiSchema.validate(_reqBody);
 }
+
 exports.validLogin = (_reqBody) => {
   const joiSchema = Joi.object({
     email:Joi.string().min(2).max(99).email().required(),

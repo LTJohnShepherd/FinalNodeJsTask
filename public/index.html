@@ -9,19 +9,21 @@
     integrity="sha384-iYQeCzEYFbKjA/T2uDLTpkwGzCiq6soy8tYaI1GyVh/UjpbCx/TYkiZhlZB6+fzT"
     crossorigin="anonymous"
   />
-  <title>Toys API Documentation</title>
+  <title>API Documentation</title>
 </head>
 <body>
   <div class="container mt-4">
-    <h1 class="mb-4">Toys API – Route Documentation</h1>
 
-    <table class="table table-bordered table-striped">
+    <!-- TOYS API -->
+    <h1 class="mb-3">Toys API</h1>
+
+    <table class="table table-bordered table-striped mb-5">
       <thead class="table-dark">
         <tr>
           <th>Method</th>
           <th>Endpoint</th>
           <th>Description</th>
-          <th>Query / Body Parameters</th>
+          <th>Query / Params / Body</th>
           <th>Auth</th>
         </tr>
       </thead>
@@ -30,16 +32,16 @@
         <tr>
           <td>GET</td>
           <td>/toys</td>
-          <td>Get a paginated list of toys with optional filtering and sorting</td>
+          <td>Get toys list with filters, pagination, and sorting</td>
           <td>
-            <strong>Query:</strong><br />
-            limit (number, default 10)<br />
-            skip (number, default 0)<br />
-            sort (field name, default _id)<br />
-            reverse (yes / no)<br />
-            s (search text in name or info)<br />
-            category (string)<br />
-            user_id (string)
+            Query:<br>
+            limit (default 10)<br>
+            skip (default 0)<br>
+            sort (field, default _id)<br>
+            reverse (yes / no)<br>
+            s (search name/info)<br>
+            category<br>
+            user_id
           </td>
           <td>No</td>
         </tr>
@@ -48,21 +50,15 @@
           <td>GET</td>
           <td>/toys/search</td>
           <td>Search toys by name or exact price</td>
-          <td>
-            <strong>Query:</strong><br />
-            s (string – name search or price)
-          </td>
+          <td>Query: s</td>
           <td>No</td>
         </tr>
 
         <tr>
           <td>GET</td>
           <td>/toys/category/:catname</td>
-          <td>Get all toys from a specific category</td>
-          <td>
-            <strong>Params:</strong><br />
-            catname (string)
-          </td>
+          <td>Get toys by category</td>
+          <td>Param: catname</td>
           <td>No</td>
         </tr>
 
@@ -71,9 +67,9 @@
           <td>/toys/prices</td>
           <td>Get toys within a price range</td>
           <td>
-            <strong>Query:</strong><br />
-            min (number, default 0)<br />
-            max (number, default Infinity)
+            Query:<br>
+            min (default 0)<br>
+            max (default Infinity)
           </td>
           <td>No</td>
         </tr>
@@ -82,17 +78,14 @@
           <td>GET</td>
           <td>/toys/single/:id</td>
           <td>Get a single toy by ID</td>
-          <td>
-            <strong>Params:</strong><br />
-            id (MongoDB ObjectId)
-          </td>
+          <td>Param: id</td>
           <td>No</td>
         </tr>
 
         <tr>
           <td>GET</td>
           <td>/toys/count</td>
-          <td>Get total number of toys in the database</td>
+          <td>Get total number of toys</td>
           <td>—</td>
           <td>No</td>
         </tr>
@@ -100,40 +93,119 @@
         <tr>
           <td>POST</td>
           <td>/toys</td>
-          <td>Create a new toy (assigned to authenticated user)</td>
+          <td>Create a new toy (owner is token user)</td>
           <td>
-            <strong>Body:</strong><br />
+            Body:<br>
             name, info, category, img_url, price
           </td>
-          <td>Yes</td>
+          <td>User</td>
         </tr>
 
         <tr>
           <td>PUT</td>
           <td>/toys/:id</td>
-          <td>Update an existing toy (only by owner)</td>
+          <td>Update toy (owner only)</td>
           <td>
-            <strong>Params:</strong><br />
-            id (MongoDB ObjectId)<br />
-            <strong>Body:</strong><br />
-            name, info, category, img_url, price
+            Param: id<br>
+            Body: toy fields
           </td>
-          <td>Yes</td>
+          <td>User</td>
         </tr>
 
         <tr>
           <td>DELETE</td>
           <td>/toys/:id</td>
-          <td>Delete a toy (only by owner)</td>
           <td>
-            <strong>Params:</strong><br />
-            id (MongoDB ObjectId)
+            Delete toy<br>
+            • Admin: delete any toy<br>
+            • User: delete own toy only
           </td>
-          <td>Yes</td>
+          <td>Param: id</td>
+          <td>User / Admin</td>
         </tr>
 
       </tbody>
     </table>
+
+    <!-- USERS API -->
+    <h1 class="mb-3">Users API</h1>
+
+    <table class="table table-bordered table-striped">
+      <thead class="table-dark">
+        <tr>
+          <th>Method</th>
+          <th>Endpoint</th>
+          <th>Description</th>
+          <th>Body / Params</th>
+          <th>Auth</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        <tr>
+          <td>GET</td>
+          <td>/users</td>
+          <td>Users route health check</td>
+          <td>—</td>
+          <td>No</td>
+        </tr>
+
+        <tr>
+          <td>GET</td>
+          <td>/users/list</td>
+          <td>Get users list (password excluded)</td>
+          <td>Query: skip</td>
+          <td>Admin</td>
+        </tr>
+
+        <tr>
+          <td>GET</td>
+          <td>/users/userInfo</td>
+          <td>Get logged-in user profile</td>
+          <td>—</td>
+          <td>User</td>
+        </tr>
+
+        <tr>
+          <td>POST</td>
+          <td>/users</td>
+          <td>Register new user</td>
+          <td>
+            Body:<br>
+            name, email, password
+          </td>
+          <td>No</td>
+        </tr>
+
+        <tr>
+          <td>POST</td>
+          <td>/users/login</td>
+          <td>User login and JWT token creation</td>
+          <td>
+            Body:<br>
+            email, password
+          </td>
+          <td>No</td>
+        </tr>
+
+        <tr>
+          <td>PATCH</td>
+          <td>/users/changeRole/:user_id/:role</td>
+          <td>
+            Change user role<br>
+            • Super admin protected
+          </td>
+          <td>
+            Params:<br>
+            user_id<br>
+            role
+          </td>
+          <td>Admin</td>
+        </tr>
+
+      </tbody>
+    </table>
+
   </div>
 </body>
 </html>
